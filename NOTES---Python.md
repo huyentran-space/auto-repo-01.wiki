@@ -65,6 +65,18 @@ row[0], row[1]
 | Khó đọc| Rất rõ nghĩa |
 | Dễ sai | Ít bug hơn |
 
+🔹 Ví dụ trong Selenium test<br>
+```
+for row in csv_reader:
+    username = row["username"]
+    password = row["password"]
+    expected = row["expected"]
+
+    login(username, password)
+    assert get_message() == expected
+```
+
+
 
 
 
