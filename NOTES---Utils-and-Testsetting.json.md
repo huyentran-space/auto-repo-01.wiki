@@ -201,3 +201,140 @@ login_page.do_login(
 - @staticmethod → dùng global
 
 - Không hard-code
+
+## 9️⃣ Giải thích os.path
+
+### Mục tiêu của đoạn code này là gì?
+
+👉 Tìm đường dẫn tới file testsetting.json<br>
+👉 KHÔNG phụ thuộc vào:<br>
+- đang chạy test ở thư mục nào<br>
+- Windows / Mac / Linux<br>
+<br>
+📌 Nói đơn giản:<br>
+“Dù chạy pytest ở đâu, vẫn tìm đúng file config”<br>
+
+### Giả sử cấu trúc thư mục của bạn (ví dụ)
+
+```
+Automation 02/
+│
+├── testsetting.json
+│
+├── utils/
+│   └── config_reader.py   👈 (__file__)
+│
+├── pages/
+│   └── login_page.py
+│
+└── tests/
+    └── test_login.py
+```
+
+📌 File đang chạy đoạn code này là:<br>
+
+```
+utils/config_reader.py
+```
+
+### Bóc từng hàm (từ trong ra ngoài)
+🔹 __file__
+
+```
+__file__
+```
+👉 Trả về:
+
+```
+utils/config_reader.py
+```
+
+🔹 os.path.abspath(__file__)
+
+```
+os.path.abspath(__file__)
+```
+
+👉 Trả về đường dẫn tuyệt đối:
+
+```
+D:\Automation\Automation 02\utils\config_reader.py
+```
+📌 Không còn phụ thuộc vị trí chạy<br>
+<br>
+🔹 os.path.dirname(...) (lần 1)
+
+```
+os.path.dirname(
+    "D:\Automation\Automation 02\utils\config_reader.py"
+)
+```
+👉 Bóc tên file, giữ lại thư mục:
+
+```
+D:\Automation\Automation 02\utils
+```
+
+🔹 os.path.dirname(...) (lần 2)
+
+```
+os.path.dirname(
+    "D:\Automation\Automation 02\utils"
+)
+```
+👉 Đi lên 1 cấp nữa:
+
+```
+D:\Automation\Automation 02
+```
+📌 Đây chính là root project<br>
+
+### Ghép với testsetting.json
+
+
+```
+os.path.join(
+    "D:\Automation\Automation 02",
+    "testsetting.json"
+)
+```
+
+👉 Kết quả cuối cùng:
+
+```
+D:\Automation\Automation 02\testsetting.json
+```
+
+🎯 ĐÚNG file config cần đọc
+
+### Viết lại gọn hơn (cho dễ hiểu)
+
+
+```
+current_file = os.path.abspath(__file__)
+utils_dir = os.path.dirname(current_file)
+project_root = os.path.dirname(utils_dir)
+
+config_path = os.path.join(project_root, "testsetting.json")
+```
+👉 Logic y hệt, dễ debug hơn
+
+
+### Tóm tắt cực ngắn (ghi nhớ)
+
+Hàm | Ý nghĩa
+-- | --
+__file__ | File hiện tại
+abspath() | Đường dẫn tuyệt đối
+dirname() | Lấy thư mục cha
+dirname() x2 | Đi lên 2 cấp
+join() | Ghép path an toàn
+
+
+
+
+
+
+
+
+
