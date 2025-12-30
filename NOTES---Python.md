@@ -1,5 +1,5 @@
 # **Notes > Python:**
-## Module csv > Class csv.DictReader()
+## ‼️Module csv > Class csv.DictReader()
 csv.DictReader() là class trong module csv của Python, dùng để: Đọc file CSV<br>
 Mỗi dòng dữ liệu được trả về dưới dạng dictionary<br>
 👉 Key = tên cột (header)<br>
@@ -76,7 +76,12 @@ for row in csv_reader:
     assert get_message() == expected
 ```
 
+## ‼️Giải thích về hàm __init__
 
+
+## ‼️Giải thích về self.
+
+## ‼️Giải thích về instance variable
 
 
 
