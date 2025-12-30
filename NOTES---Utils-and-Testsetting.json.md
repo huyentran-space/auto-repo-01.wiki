@@ -330,9 +330,147 @@ dirname() | Lấy thư mục cha
 dirname() x2 | Đi lên 2 cấp
 join() | Ghép path an toàn
 
+## 🔟 Giải thích ConfigReader._config = json.load(config_file)
+
+### 🍄Dòng code đó làm gì
+
+```
+ConfigReader._config = json.load(config_file)
+```
+👉 Đọc nội dung file testsetting.json và lưu vào biến _config dưới dạng Python dictionary
+
+### 🍄Bóc tách từng phần
+
+🔹 config_file
+
+```
+with open(config_path, 'r') as config_file:
+```
+
+👉 config_file là:<br>
+- File object
+- Trỏ tới file testsetting.json
+- Đang ở read mode
+<br>
+🔹 json.load(config_file)<br>
+👉 Hàm này:<br>
+- Đọc toàn bộ nội dung file JSON
+- Parse (chuyển đổi) JSON → Python object <br>
+📌 Với file của bạn:
+
+```
+{
+  "base_url": "https://opensource-demo.orangehrmlive.com",
+  "credentials": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "timeouts": {
+    "implicit": 10,
+    "page_load": 30
+  }
+}
+```
+
+➡️ Sau json.load() bạn sẽ có:
+
+```
+{
+  "base_url": "https://opensource-demo.orangehrmlive.com",
+  "credentials": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "timeouts": {
+    "implicit": 10,
+    "page_load": 30
+  }
+}
+```
+📌 Kiểu dữ liệu: dict<br>
+<br>
+🔹 ConfigReader._config = ...<br>
+👉 Gán dictionary này cho biến:
+
+```
+ConfigReader._config
+```
+📌 Đây là class variable, không phải instance variable
+
+### 🍄Vì sao dùng _config là class variable?
 
 
+❓ Nếu không dùng class variable thì sao?<br>
+❌ Cách kém:<br>
 
+```
+config = json.load(config_file)
+```
+
+👉 Mỗi lần gọi lại:<br>
+- Phải đọc file lại
+- Tốn I/O
+- Không nhất quán
+
+✅ Dùng class variable<br>
+
+```
+ConfigReader._config
+```
+
+👉 Nghĩa là:
+- Chỉ đọc file 1 lần
+- Mọi nơi dùng chung
+- Nhẹ, nhanh, ổn định
+📌 Đây là Singleton cache
+
+### 🍄Luồng chạy thực tế (rất quan trọng)
+
+```
+Lần 1 gọi get_base_url()
+   ↓
+load_config()
+   ↓
+_config == None → TRUE
+   ↓
+json.load() → đọc file
+   ↓
+_config = { ... }
+   ↓
+return _config
+```
+
+```
+Lần 2 gọi get_username()
+   ↓
+load_config()
+   ↓
+_config != None → SKIP đọc file
+   ↓
+return _config
+```
+
+📌 File chỉ đọc 1 lần duy nhất
+
+### 🍄So sánh dễ hiểu (ví dụ đời thường)
+
+- testsetting.json = cuốn sổ tay
+- json.load() = đọc sổ
+- _config = ghi nhớ trong đầu
+- Lần sau khỏi đọc lại sổ 😄
+
+
+### 🍄Câu phỏng vấn hay gặp
+
+❓ json.load() khác gì json.loads()? <br>
+👉 Trả lời chuẩn:<br>
+- json.load(file) → đọc từ file
+- json.loads(string) → đọc từ chuỗi
+
+### 🍄Tóm tắt cực ngắn (bạn chỉ cần nhớ dòng này)
+
+- json.load(config_file) → JSON ➜ Python dict
+- _config → cache dùng chung cho toàn framework
 
 
 
