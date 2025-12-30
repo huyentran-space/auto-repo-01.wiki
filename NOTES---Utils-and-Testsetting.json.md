@@ -1,17 +1,203 @@
 # NOTES > Utils and Testsetting.json
-1️⃣ Concept lớn: utils & testsetting.json sinh ra để làm gì?
-❓ Vì sao KHÔNG hard-code?
+## 1️⃣ Concept lớn: utils & testsetting.json sinh ra để làm gì?<br>
+❓ Vì sao KHÔNG hard-code?<br>
+```
 driver.get("https://opensource-demo.orangehrmlive.com")
 login_page.do_login("Admin", "admin123")
-👉 Nhược điểm:
-Đổi môi trường → sửa code
-Đổi account → sửa code
-Không chạy được nhiều env (dev / staging / prod)
-✅ Giải pháp chuẩn: Configuration Management
-👉 Tách cấu hình ra khỏi code:
+```
+<br>
+👉 Nhược điểm:<br>
+- Đổi môi trường → sửa code<br>
+- Đổi account → sửa code<br>
+- Không chạy được nhiều env (dev / staging / prod)<br>
+<br>
+✅ Giải pháp chuẩn: Configuration Management<br>
+👉 Tách cấu hình ra khỏi code:<br>
+
 Thành phần | Vai trò
 -- | --
 testsetting.json | Chứa dữ liệu cấu hình
 ConfigReader | Đọc & cung cấp cấu hình
 Test / Page | Chỉ gọi giá trị, không biết nó nằm ở đâu
+
+<br>
 📌 Đây là framework-level concept
+<br>
+
+## 2️⃣ Phân tích testsetting.json (trước)
+🔹 Giải thích từng phần
+```
+"base_url"
+```
+👉 URL của hệ thống test
+```
+"credentials"
+```
+👉 Thông tin login
+📌 Gom chung → dễ đổi account
+```
+"timeouts"
+```
+👉 Thời gian chờ chuẩn cho toàn framework<br>
+<br>
+📌 Tránh magic number trong code<br>
+<br>
+## 3️⃣ Concept ConfigReader là gì?
+👉 ConfigReader = Singleton Configuration Loader<br>
+Nghĩa là:<br>
+- Load config 1 lần duy nhất
+- Dùng lại ở mọi nơi
+- Không đọc file nhiều lần → nhanh & ổn định
+<br>
+
+## 4️⃣ Giải thích code config_reader.py (từng dòng)
+🔹 Import<br>
+```
+import json
+import os
+```
+- json → đọc file .json<br>
+- os → xử lý đường dẫn (cross-platform)<br>
+<br>
+🔹 Class<br>
+
+```
+class ConfigReader:
+    _config = None
+```
+
+👉 _config là biến class<br>
+- Dùng chung cho tất cả<br>
+- Lưu config sau khi load<br>
+<br>
+📌 Đây là Singleton pattern (phiên bản đơn giản)<br>
+<br>
+🔹 load_config() – trái tim của class<br>
+
+```
+@staticmethod
+def load_config():
+```
+
+❓ Vì sao dùng @staticmethod?<br>
+👉 Vì:<br>
+- Không cần tạo object ConfigReader()<br>
+- Gọi trực tiếp: ConfigReader.load_config()<br>
+❓ Điều kiện này để làm gì?<br>
+
+```
+if ConfigReader._config is None:
+```
+
+👉 Đảm bảo:<br>
+- File JSON chỉ đọc 1 lần<br>
+- Lần sau lấy từ memory<br>
+📌 Performance + ổn định<br>
+<br>
+❓ Dòng này hơi khó – giải thích kỹ
+
+```
+config_path = os.path.join(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.abspath(__file__)
+        )
+    ),
+    'testsetting.json'
+)
+```
+
+👉 Ý nghĩa:<br>
+- __file__ → file hiện tại (config_reader.py)
+- abspath(__file__) → đường dẫn tuyệt đối
+- dirname() × 2 → đi lên 2 cấp thư mục
+- join(..., 'testsetting.json') → nối file config
+<br>
+📌 Kết quả:<br>
+Dù bạn chạy test ở đâu, framework luôn tìm đúng config<br>
+<br>
+
+❓ Đọc file
+
+```
+with open(config_path, 'r') as config_file:
+    ConfigReader._config = json.load(config_file)
+```
+
+👉 Load JSON → Python dict<br>
+<br>
+🔹 Các method getter
+
+```
+def get_base_url():
+    return ConfigReader.load_config()['base_url']
+```
+
+👉 Trả về:
+
+```
+"https://opensource-demo.orangehrmlive.com"
+```
+
+```
+def get_username():
+    return ConfigReader.load_config()['credentials']['username']
+def get_password():
+    return ConfigReader.load_config()['credentials']['password']
+```
+
+👉 Truy cập nested dict<br>
+<br>
+
+## 5️⃣ Flow chạy test THỰC TẾ
+
+```
+pytest test_login.py
+   ↓
+driver fixture
+   ↓
+ConfigReader.load_config()
+   ↓
+testsetting.json
+   ↓
+base_url / username / password
+   ↓
+LoginPage.do_login()
+   ↓
+assert
+```
+
+## 6️⃣ Ví dụ dùng trong test (chuẩn)
+
+```
+from utils.config_reader import ConfigReader
+
+driver.get(ConfigReader.get_base_url())
+
+login_page.do_login(
+    ConfigReader.get_username(),
+    ConfigReader.get_password()
+)
+```
+
+📌 Test không hard-code gì hết<br>
+<br>
+
+## 7️⃣ Vì sao cách này được dùng trong công ty?<br>
+✅ Dễ maintain<br>
+✅ Đổi env không sửa code<br>
+✅ CI/CD friendly<br>
+✅ Scale tốt<br>
+<br>
+
+## 8️⃣ Tóm tắt ngắn gọn (ghi nhớ)<br>
+
+- testsetting.json → dữ liệu
+
+- ConfigReader → đọc & quản lý
+
+- _config → cache
+
+- @staticmethod → dùng global
+
+- Không hard-code
