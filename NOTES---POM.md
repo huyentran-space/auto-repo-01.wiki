@@ -73,3 +73,9 @@ def test_login(driver, username, password):
     login_page = LoginPage(driver)
     login_page.login(username, password)
 ```
+🔥Tóm tắt cực ngắn (nhớ chỗ này):<br>
+pages/ → chứa Page Object<br>
+class LoginPage → đại diện 1 trang<br>
+LoginPage(driver) → gắn browser vào page<br>
+do_login() → hành động user<br>
+assert → thuộc về test
