@@ -15,7 +15,7 @@
 # 2️⃣GitHub Workflow:
 ### A. Configuration
 - Name: `git config --global user.name "abc"`
-- Email: `git config --global user.email email@example.com`
+- Email: `git config --global user.email email@example.com`<br>
 👉 Ghi thông tin tác giả vào mỗi lần commit <br>
 👉 Dùng chung cho tất cả các dự án<br>
 👉 Thêm --global nghĩa là:<br>
@@ -24,10 +24,11 @@
 · Tránh lỗi khi commit<br>
 ### B. Tạo Git Repository
 👉 Cách 1:
-
 `mkdir demo-git
 cd demo-git
-git init`<br>
+git init`
+
 Lệnh git init sẽ biến thư mục thành Git repo, tạo thư mục ẩn .git.<br>
+
 👉 Cách 2:
 `git clone https://github.com/user/automationdemo.git`
