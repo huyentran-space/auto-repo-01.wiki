@@ -24,9 +24,11 @@
 · Tránh lỗi khi commit<br>
 ### B. Tạo Git Repository
 👉 Cách 1:
-`mkdir demo-git
+```
+mkdir demo-git
 cd demo-git
-git init`
+git init
+```
 
 Lệnh git init sẽ biến thư mục thành Git repo, tạo thư mục ẩn .git.<br>
 
