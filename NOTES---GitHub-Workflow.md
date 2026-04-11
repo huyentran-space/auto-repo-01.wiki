@@ -25,10 +25,9 @@
 ### B. Tạo Git Repository
 👉 Cách 1:
 
-`mkdir demo-git`
+`mkdir demo-git
 cd demo-git
 git init`<br>
 Lệnh git init sẽ biến thư mục thành Git repo, tạo thư mục ẩn .git.<br>
 👉 Cách 2:
-
 `git clone https://github.com/user/automationdemo.git`
