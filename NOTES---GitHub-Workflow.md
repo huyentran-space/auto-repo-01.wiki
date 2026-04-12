@@ -98,9 +98,10 @@ git clone -b <tên nhánh> https://github.com/huyentran-space/auto-repo-01.git
 👉Clone repo từ GitHub <br>
 👉Checkout branch chỉ định <br>
 👉Tạo folder con auto-repo-01 <br>
-💡Muốn code nằm trực tiếp trong folder mới
+
+💡Nếu muốn code nằm trực tiếp trong folder mới
 ```
-git clone -b master https://github.com/huyentran-space/auto-repo-01.git .
+git clone -b <tên nhánh> https://github.com/huyentran-space/auto-repo-01.git .
 ```
 
 
