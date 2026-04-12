@@ -39,29 +39,73 @@ Lệnh git init sẽ biến thư mục thành Git repo, tạo thư mục ẩn .g
 
 | No | Command | Desc |
 |-----|-------|------|
-| 2 | git remote add origin <url> | Kết nối GitHub |
-| 1 | git clone <url> | Tải mã nguồn từ GitHub về máy |
+| 1 | git remote add origin <url> | Kết nối GitHub |
+| 2 | git clone <url> | Tải mã nguồn từ GitHub về máy |
 | 3 | git pull origin <tên nhánh> | Pull code từ GitHub về máy |
-| 2 | git checkout -b <tên nhánh> | tạo ra một nhánh từ main branch |
-| 3 | git status | Xem trạng thái file |
-| 4 | git add <file> | Thêm file vào staging |
-| 5 | git add . | Thêm tất cả các file (thao tác nhanh, không khuyến khích dùng) |
-| 6 | git reset <file> | Bỏ file sau khi đã add vào staging |
-| 6 | git commit -m "<Nội dung>" | Ghi lại thay đổi |
-| 7 | git stash | Lưu lại tất cả các thay đổi chưa commit |
-| 8 | git stash save <Ghi chú> | Lưu stash kèm ghi chú |
-| 9 | git stash list | Xem danh sách các stash |
-| 10 | git stash pop | Lấy lại stash mới nhất và xóa khỏi danh sách |
-| 11 | git stash apply | Lấy lại stash mới nhất nhưng không xóa |
-| 7 | git log | Xem lịch sử commit |
-| 9 | git branch | Xem nhánh hiện tại |
-| 10 | git checkout -b <new branch> | Tạo branch mới |
-| 11 | git checkout <tên nhánh> | Chuyển nhánh |
-| 8 | git push -u origin <tên nhánh> | Đẩy code lên GitHub |
-| 3 | git clean fd | Xóa hết file trong folder (dùng khi pull không được do rủi ro ghi đè) |
+| 4 | git status | Xem trạng thái file |
+| 5 | git add <file> | Thêm file vào staging |
+| 6 | git add . | Thêm tất cả các file (thao tác nhanh, không khuyến khích dùng) |
+| 7 | git reset <file> | Bỏ file sau khi đã add vào staging |
+| 8 | git commit -m "<Nội dung>" | Ghi lại thay đổi |
+| 9 | git stash | Lưu lại tất cả các thay đổi chưa commit |
+| 10 | git stash save <Ghi chú> | Lưu stash kèm ghi chú |
+| 11 | git stash list | Xem danh sách các stash |
+| 12 | git stash pop | Lấy lại stash mới nhất và xóa khỏi danh sách |
+| 13 | git stash apply | Lấy lại stash mới nhất nhưng không xóa |
+| 14 | git log | Xem lịch sử commit |
+| 15 | git branch | Xem nhánh hiện tại |
+| 16 | git checkout -b <new branch> | Tạo branch mới |
+| 17 | git checkout <tên nhánh> | Chuyển nhánh |
+| 18 | git push -u origin <tên nhánh> | Đẩy code lên GitHub |
+| 19 | git clean fd | Xóa hết file trong folder (dùng khi pull không được do rủi ro ghi đè) |
 
 -u 👉 Viết tắt của --set-upstream <br>
-👉 Từ lần sau, khi push code chỉ cần dùng: git push
+👉 Từ lần sau, khi push code chỉ cần dùng: git push <br>
+
+🌟**Một số case cần chú ý:** <br>
+🔎Repo trên GitHub đã có sẵn commit (thường là README.md, .gitignore, hoặc commit tạo repo), local repo của máy chưa có commit đó thì Git không cho push đè <br>
+👉Cách xử lý: pull rồi push
+```
+git pull origin main --rebase
+git push origin main
+```
+🔎Đã tạo folder mới, muốn pull code từ branch main trên GitHub về máy: <br>
+🔹 Bước 1: Mở terminal trong folder mới <br>
+🔹 Bước 2: Clone repo từ GitHub <br>
+```
+git clone https://github.com/huyentran-space/auto-repo-01.git
+```
+📌 Lệnh này sẽ:<br>
+👉Tải toàn bộ code <br>
+👉Bao gồm branch main <br>
+👉Tạo 1 folder con tên auto-repo-01 <br>
+
+💡Nếu muốn code nằm trực tiếp trong folder hiện tại:
+```
+git clone https://github.com/huyentran-space/auto-repo-01.git .
+```
+📌 Lưu ý: <br>
+👉Folder phải trống hoàn toàn <br>
+👉Có dấu . ở cuối <br>
+
+🔎Đã tạo folder mới, muốn pull code từ một branch trên GitHub về máy: <br>
+🔹 BƯỚC 1: Mở terminal trong folder mới <br>
+🔹 BƯỚC 2: Clone repo và chỉ định branch master <br>
+```
+git clone -b <tên nhánh> https://github.com/huyentran-space/auto-repo-01.git
+```
+📌 Lệnh này: <br>
+👉Clone repo từ GitHub <br>
+👉Checkout branch chỉ định <br>
+👉Tạo folder con auto-repo-01 <br>
+💡Muốn code nằm trực tiếp trong folder mới
+```
+git clone -b master https://github.com/huyentran-space/auto-repo-01.git .
+```
+
+
+
+
 
 
 
