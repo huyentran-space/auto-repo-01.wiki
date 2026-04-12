@@ -34,3 +34,6 @@ Lệnh git init sẽ biến thư mục thành Git repo, tạo thư mục ẩn .g
 
 👉 Cách 2:
 `git clone https://github.com/user/automationdemo.git`
+
+### C. Quy trình làm việc cơ bản với Git
+
